@@ -1,40 +1,131 @@
-# ORVITALIS — Astronaut Health Monitoring
+# ORVITALIS
+### Astronaut Health Monitoring & Decision Support System
 
-**Live demo:** [https://orvitalis.us](https://orvitalis.us) — the mission replay is parked at day 66; open the astronaut view and click **Why?** on the red alert to see the NASA source and page behind it.
+<p align="center">
+  <strong>NASA Space Apps Challenge 2026 · Challenge 05</strong><br>
+  Team ORVITALIS · Jeddah, Saudi Arabia
+</p>
 
-NASA Space Apps Challenge 2026 · Challenge 05 · Team ORVITALIS, Jeddah, Saudi Arabia
+<p align="center">
+  <a href="https://orvitalis.us">Live Demo</a> ·
+  <a href="https://github.com/Fatima-Angawi/Astronaut-health-monitoring-software">Source Repository</a>
+</p>
 
-## What it does
-ORVITALIS turns daily crew and mission data into one alert level per astronaut per day and sends it to the person who must act:
-yellow → astronaut, orange → crew medical officer, red → flight surgeon.
-Every alert shows its reason, the action to take, and the NASA document and page behind its threshold.
+---
 
-## How it works
-1. **Knowledge base** – 76 values extracted from 6 HRP Evidence Reports and NASA-STD-3001 Vol 1 & 2, each with document, page and quote (49 verified, 21 team design, 6 still open).
-2. **Inputs** – API endpoints for crew readings, cabin/radiation telemetry and space weather.
-3. **Engine** – daily features (7-day means, personal baselines) → 34 enabled rules citing a Value ID → Isolation Forest for unusual combinations → triage.
-4. **UI** – React app with a "Why?" panel showing the source.
+## Overview
 
-A live replay sends one mission day per minute; the engine reruns as each day arrives.
+**ORVITALIS** is an astronaut health monitoring and decision-support platform designed to support crew health and safety during space missions.
 
-## Data
-- **Real NASA data (replayed):** DONKI solar particle events, RadLab ISS radiation dose (DOSTEL, ALTEA), OSDR RR-1 cabin CO₂.
-- **Simulated crew data:** we ran 33 queries on NASA OSDR (355 studies); no open dataset had human sleep, reaction time (PVT), mood, heart rate, blood pressure or SpO₂. Crew indicators are generated from HRP Evidence Report values.
+The system transforms daily crew health indicators and mission environmental data into actionable alerts. Each alert provides an explanation, a recommended action, and a traceable reference to the NASA evidence behind its threshold.
 
-## Built with
-Python, FastAPI, SQLite, pandas, NumPy, scikit-learn, React, Vite · hosted on Azure with nginx and HTTPS.
-Claude (Anthropic) was used as an AI assistant for code and documentation; all output was reviewed and tested by the team.
+Our goal is to make astronaut health monitoring more transparent, evidence-based, and actionable.
 
-## Run it locally
+## Key Features
+
+- **Evidence-Based Monitoring:** A knowledge base of 76 values extracted from NASA research and standards.
+- **Intelligent Alert System:** 34 enabled monitoring rules supported by daily health features and anomaly detection.
+- **Personalized Baselines:** Uses seven-day averages and individual baselines to identify unusual changes.
+- **Explainable Alerts:** Every alert provides its reason, recommended action, and supporting NASA document and page.
+- **Role-Based Notifications:** Alerts are directed to the appropriate medical or crew personnel.
+- **Mission Replay:** A live simulation replays one mission day per minute.
+
+## How It Works
+
+| Layer | Description |
+|---|---|
+| Knowledge Base | 76 evidence values from six HRP Evidence Reports and NASA-STD-3001 Volumes 1 and 2 |
+| Data Inputs | Crew readings, cabin and radiation telemetry, and space weather |
+| Processing Engine | Daily features, personal baselines, 34 enabled rules, and Isolation Forest anomaly detection |
+| Decision Support | Alert classification and role-based routing |
+| User Interface | React dashboard with an explainable "Why?" panel |
+
+**Alert levels:**
+- Yellow → Astronaut
+- Orange → Crew Medical Officer
+- Red → Flight Surgeon
+
+## Data Sources
+
+**Real NASA data (replayed):**
+- NASA DONKI – Solar particle events
+- RadLab ISS radiation dose – DOSTEL and ALTEA
+- NASA OSDR RR-1 – Cabin CO₂
+
+**Simulated crew data:**
+
+We conducted 33 queries across 355 NASA OSDR studies. No open dataset was identified that contained all the required crew indicators, including sleep, reaction time (PVT), mood, heart rate, blood pressure, and SpO₂. Therefore, crew indicators were generated using values from NASA HRP Evidence Reports.
+
+## Evidence & Validation
+
+| Evidence status | Values |
+|---|---:|
+| Verified | 49 |
+| Team Design | 21 |
+| Open | 6 |
+| **Total** | **76** |
+
+## Technology Stack
+
+**Backend:** Python, FastAPI, SQLite
+
+**Data & Machine Learning:** pandas, NumPy, scikit-learn, Isolation Forest
+
+**Frontend:** React, Vite
+
+**Deployment:** Microsoft Azure, nginx, HTTPS
+
+## Try the Live Demo
+
+Visit **https://orvitalis.us**
+
+The mission replay is currently parked at Day 66.
+
+To explore the explainability feature:
+1. Open the astronaut view.
+2. Locate the red alert.
+3. Click **Why?**
+4. Explore the NASA source and page supporting the alert.
+
+## Run Locally
+
 ```bash
 git clone https://github.com/Fatima-Angawi/Astronaut-health-monitoring-software.git
+
 cd Astronaut-health-monitoring-software
+
 pip install -r requirements.txt
-cp deploy/env.example deploy/env   # add your NASA_API_KEY
-python run_all.py                  # seed data, run engine, run tests
-uvicorn api.main:app --reload      # API on http://127.0.0.1:8000
-cd ui && npm install && npm run dev
+
+cp deploy/env.example deploy/env
+# Add your NASA_API_KEY
+
+python run_all.py
+
+uvicorn api.main:app --reload
 ```
 
-## Team
-Fatima Angawi · Ahmed Kamel · Layan Alqurashi · Talal Alomayri · Afnan Alsharif
+To launch the frontend:
+
+```bash
+cd ui
+npm install
+npm run dev
+```
+
+## AI-Assisted Development
+
+Claude (Anthropic) was used as an AI assistant for code and documentation. All generated output was reviewed and tested by the team.
+
+## Team ORVITALIS
+
+- Fatima Angawi
+- Ahmed Kamel
+- Layan Alqurashi
+- Talal Alomayri
+- Afnan Alsharif
+
+---
+
+*Developed for NASA Space Apps Challenge 2026 · Challenge 05*
+
+*Supporting safer human exploration through data, evidence, and intelligent decision support.*
